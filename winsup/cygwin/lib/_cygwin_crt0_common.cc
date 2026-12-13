@@ -6,6 +6,12 @@ This software is a copyrighted work licensed under the terms of the
 Cygwin license.  Please consult the file "CYGWIN_LICENSE" for
 details. */
 
+#ifdef __aarch64__
+/* The CRT writes through the DLL's _impure_ptr before pseudo-relocation.
+   Clang requires dllimport on the first declaration in <sys/reent.h>.  */
+#define __ATTRIBUTE_IMPURE_PTR__ __attribute__ ((dllimport))
+#endif
+
 #include "winsup.h"
 #include "crt0.h"
 #include "cygwin-cxx.h"
