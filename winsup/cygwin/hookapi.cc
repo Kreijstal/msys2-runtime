@@ -43,7 +43,11 @@ PEHeaderFromHModule (HMODULE hModule)
   /* Return valid PIMAGE_NT_HEADERS only for supported architectures. */
   switch (pNTHeader->FileHeader.Machine)
     {
+#ifdef __aarch64__
+    case IMAGE_FILE_MACHINE_ARM64:
+#else
     case IMAGE_FILE_MACHINE_AMD64:
+#endif
       break;
     default:
       return NULL;
